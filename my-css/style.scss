@@ -1,0 +1,582 @@
+// google font
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+// Warna utama
+ $primary-color: #20945e; // hijau bootstrap
+ $promina-green: #85c039;
+ $promina-light: #e3f3c4; // Warna background Video Carousel
+ $text-color   : #fff;
+ $bg-text-color: #eeffd8;
+
+// responsive screen
+ $sm: 576px;
+ $md: 768px;
+ $lg: 992px;
+ $xl: 1200px;
+ $xxl: 1400px;
+
+// font family
+ $font-family: "Inter", sans-serif;
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Preloader full screen */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  animation: hidePreloader 2s forwards;
+  animation-delay: 3s; /* durasi muncul 3 detik */
+}
+
+#preloader img {
+  width: 200px;
+  animation: pulse 1s infinite;
+}
+
+/* Efek logo berdenyut */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Preloader hilang */
+@keyframes hidePreloader {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Konten awalnya disembunyikan */
+#content {
+  opacity: 0;
+  animation: showContent 1s forwards;
+  animation-delay: 3.2s; /* muncul setelah preloader hilang */
+}
+
+@keyframes showContent {
+  to {
+    opacity: 1;
+  }
+}
+
+// navbar
+.top-line {             // garis
+  width: 100%;
+  height: 6px;
+  background-color: $primary-color; // hijau
+}
+
+.navbar {
+  font-weight: 500;
+  height: 70px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+
+  .nav-link {
+    position: relative;
+    color: #333;
+    padding: 0.75rem 1rem;
+    transition: color 0.3s ease;
+    z-index: 1;
+
+    &:hover,
+    &.active {
+      color: #198754; // hijau utama
+    }
+
+    // underline animasi
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #198754;
+      transition: width 0.3s ease;
+    }
+
+    &:hover::after,
+    &.active::after {
+      width: 100%;
+    }
+  }
+
+  .search-btn {
+    margin-top: 4;
+    height: 12px;
+    color: #198754;
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  .dropdown-toggle {
+    font-weight: 300;
+    border-radius: 20px;
+  }
+}
+
+// Hero Carousel
+.hero-section {
+  position: relative;
+  
+  .carousel-caption {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    
+    h2 {
+      font-weight: bold;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+    
+    .btn {
+      padding: 10px 25px;
+      font-weight: 600;
+    }
+  }
+  
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    padding: 20px;
+  }
+}
+
+// Semua Section dengan Background Sama
+.promina-section {
+  background-color: $promina-light;
+  padding: 60px 0;
+  position: relative;
+  overflow: hidden;
+  
+  // Efek dekoratif
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background-color: rgba(133, 192, 57, 0.1);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -70px;
+    left: -70px;
+    width: 250px;
+    height: 250px;
+    background-color: rgba(133, 192, 57, 0.1);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Judul Section
+  .section-title {
+    font-weight: bold;
+    font-size: 2rem;
+    color: $primary-color;
+    margin-bottom: 1rem;
+    position: relative;
+    
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background-color: $promina-green;
+      border-radius: 3px;
+    }
+  }
+  
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+  
+}
+
+// Video Carousel Section Specific
+.promina-section {
+  .bg-green {
+    background-color: $promina-green;
+    border-radius: 50px 200px 100px 150px;
+    clip-path: ellipse(90% 75% at 50% 50%);
+  }
+
+  .video-box {
+    max-width: 800px; // biar ga terlalu lebar
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  h5 {
+    color: #fff;
+    font-weight: 600;
+    margin-top: 15px;
+  }
+
+  // Arrows custom
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-size: 60% 60%;
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    padding: 25px;
+  }
+
+  // Indicators custom
+  .carousel-indicators [data-bs-target] {
+    background-color: #fff;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .carousel-indicators .active {
+    background-color: darken($promina-green, 10%);
+    opacity: 1;
+  }
+}
+
+ .img-wrap {
+        position: relative;
+        text-align: center;
+        &::before {
+            content: "";
+            position: absolute;
+            width: 255px;
+            height: 400px;
+            background-image: url(../assets/bg_2.png);
+            background-repeat: no-repeat;
+            background-size: contain;
+            transform: translate(-40%, -40%);
+            z-index: -1;
+        }
+    }
+
+//MPASI-
+.mpasi-section {
+  .mpasi-content {
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: $text-color;
+      margin-bottom: 15px;
+    }
+  }
+  
+  img {
+    background: $primary-color;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+  
+  .mpasi-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      
+      i {
+        color: $primary-color;
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+      
+      span {
+        color: $text-color;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  .btn {
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+  }
+}
+
+/* Maskot Bear */
+.bear-maskot {
+  position: absolute;
+  bottom: -20px;
+  left: 20px;
+  width: 120px;
+  animation: float 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+// Testimonial Section
+.testimonial-card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+  }
+  
+  .card-body {
+    padding: 25px;
+  }
+  
+  img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+  }
+}
+
+// Home Produk Section
+.card-produk {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  height: 100%;
+
+  img {
+    max-height: 150px;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: .5rem;
+    color: #2d6a4f;
+  }
+
+  p {
+    font-size: .9rem;
+    min-height: 60px;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+}
+
+.btn-produk {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .5rem 1.2rem;
+  background: #2d6a4f;
+  color: #fff;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #1b4332;
+    transform: translateY(-3px);
+  }
+}
+
+// FAQ Section
+.accordion-button {
+  font-weight: 600;
+  
+  &:not(.collapsed) {
+    background-color: #d4eaa5;
+    color: #20945e;
+  }
+  
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.accordion-body {
+  color: #555;
+}
+
+/* Efek transisi keluar saat pindah halaman */
+body.fade-out {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+// footer //
+.footer {
+  background-color: hsl(200, 93%, 89%); // Background biru seperti di gambar
+  color: #225f28; // Warna hijau untuk teks
+  padding-top: 10px;
+  padding-bottom: 5px;
+  position: relative;
+
+  .wave {
+    width: 100%;
+    overflow: hidden;
+    position: absolute;
+    top: -80px;
+    left: 0;
+    z-index: 1;
+  }
+
+  .wave img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-line {
+    background: transparent;
+  }
+
+  .footer-logo {
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .fw-bold {
+    font-weight: bold;
+  }
+
+  h6 {
+    font-size: 16px;
+    color: $primary-color;
+    font-weight: bold;
+  }
+
+  p {
+    font-size: 14px;
+    color: $primary-color;
+  }
+
+  a {
+    color: $primary-color;
+    text-decoration: none;
+    
+    &:hover {
+      color: white;
+    }
+  }
+
+  .social-icons a {
+    font-size: 24px;
+    color: $primary-color;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: white;
+      transform: translateY(-3px);
+    }
+  }
+
+  .list-unstyled {
+    padding: 0;
+    margin-top: 10px;
+
+    li {
+      margin-bottom: 8px;
+    }
+  }
+
+  .text-muted {
+    color: #888 !important;
+  }
+
+  .row {
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 767.98px) {
+    .footer-logo {
+      height: 30px;
+    }
+
+    .social-icons {
+      justify-content: center !important;
+    }
+
+    .footer {
+      text-align: center;
+    }
+  }
+}
